@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+  body { margin: 0; display: flex; justify-content: center; align-items: center; height: 100vh; background: #ddd; }
+  .icon {
+    width: 512px; height: 512px;
+    border-radius: 110px;
+    background: linear-gradient(145deg, #2c1810, #1a0e08);
+    display: flex; flex-direction: column;
+    justify-content: center; align-items: center;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+    position: relative;
+    overflow: hidden;
+  }
+  .icon::before {
+    content: '';
+    position: absolute;
+    top: -100px; left: -100px;
+    width: 300px; height: 300px;
+    background: radial-gradient(circle, rgba(212,168,67,0.2), transparent);
+    border-radius: 50%;
+  }
+  .calc-body {
+    width: 240px; height: 280px;
+    background: linear-gradient(145deg, #d4a843, #b8922e);
+    border-radius: 30px;
+    display: flex; flex-direction: column;
+    align-items: center;
+    padding: 20px;
+    position: relative;
+    box-shadow: 0 4px 20px rgba(212,168,67,0.3);
+  }
+  .screen {
+    width: 200px; height: 60px;
+    background: rgba(0,0,0,0.2);
+    border-radius: 12px;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    padding: 0 15px;
+    margin-bottom: 15px;
+  }
+  .screen-text {
+    font-family: 'Courier New', monospace;
+    font-size: 32px;
+    font-weight: 700;
+    color: #fff;
+  }
+  .buttons {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    width: 200px;
+  }
+  .btn {
+    width: 58px; height: 42px;
+    background: rgba(255,255,255,0.25);
+    border-radius: 10px;
+    display: flex; justify-content: center; align-items: center;
+    font-family: 'Arial', sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: #2c1810;
+  }
+  .gem {
+    position: absolute;
+    top: -25px; right: -10px;
+    font-size: 60px;
+    transform: rotate(15deg);
+  }
+  .app-name {
+    font-family: 'Georgia', serif;
+    font-size: 42px;
+    font-weight: 700;
+    color: #d4a843;
+    margin-top: 20px;
+    letter-spacing: 2px;
+    text-shadow: 0 2px 8px rgba(212,168,67,0.3);
+  }
+</style>
+</head>
+<body>
+  <div class="icon">
+    <div class="calc-body">
+      <div class="gem">💎</div>
+      <div class="screen">
+        <span class="screen-text">₹ 24K</span>
+      </div>
+      <div class="buttons">
+        <div class="btn">7</div><div class="btn">8</div><div class="btn">9</div>
+        <div class="btn">4</div><div class="btn">5</div><div class="btn">6</div>
+        <div class="btn">1</div><div class="btn">2</div><div class="btn">3</div>
+      </div>
+    </div>
+    <div class="app-name">JewelCalc</div>
+  </div>
+</body>
+</html>

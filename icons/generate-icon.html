@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+  body { margin: 0; display: flex; flex-direction: column; justify-content: center; align-items: center; height: 100vh; background: #333; gap: 20px; }
+  canvas { border: 1px solid #555; }
+  .label { color: #fff; font-family: Arial; font-size: 14px; }
+</style>
+</head>
+<body>
+  <div class="label">512x512 Play Store Icon</div>
+  <canvas id="icon512" width="512" height="512"></canvas>
+  <div class="label">1024x1024 High Res</div>
+  <canvas id="icon1024" width="1024" height="1024"></canvas>
+
+  <script>
+    function drawIcon(canvas) {
+      const ctx = canvas.getContext('2d');
+      const s = canvas.width;
+      const scale = s / 512;
+
+      // Background
+      const bgGrad = ctx.createLinearGradient(0, 0, s, s);
+      bgGrad.addColorStop(0, '#2c1810');
+      bgGrad.addColorStop(1, '#1a0e08');
+
+      // Rounded rect
+      const r = 110 * scale;
+      ctx.beginPath();
+      ctx.roundRect(0, 0, s, s, r);
+      ctx.fillStyle = bgGrad;
+      ctx.fill();
+      ctx.clip();
+
+      // Subtle glow top-left
+      const glowGrad = ctx.createRadialGradient(
+        80 * scale, 80 * scale, 0,
+        80 * scale, 80 * scale, 250 * scale
+      );
+      glowGrad.addColorStop(0, 'rgba(212,168,67,0.15)');
+      glowGrad.addColorStop(1, 'transparent');
+      ctx.fillStyle = glowGrad;
+      ctx.fillRect(0, 0, s, s);
+
+      // Calculator body
+      const calcX = (s - 240 * scale) / 2;
+      const calcY = 70 * scale;
+      const calcW = 240 * scale;
+      const calcH = 280 * scale;
+      const calcR = 30 * scale;
+
+      const calcGrad = ctx.createLinearGradient(calcX, calcY, calcX + calcW, calcY + calcH);
+      calcGrad.addColorStop(0, '#d4a843');
+      calcGrad.addColorStop(1, '#b8922e');
+
+      ctx.beginPath();
+      ctx.roundRect(calcX, calcY, calcW, calcH, calcR);
+      ctx.fillStyle = calcGrad;
+      ctx.fill();
+
+      // Shine on calculator
+      const shineGrad = ctx.createLinearGradient(calcX, calcY, calcX + calcW * 0.6, calcY + calcH * 0.4);
+      shineGrad.addColorStop(0, 'rgba(255,255,255,0.2)');
+      shineGrad.addColorStop(1, 'transparent');
+      ctx.beginPath();
+      ctx.roundRect(calcX, calcY, calcW, calcH, calcR);
+      ctx.fillStyle = shineGrad;
+      ctx.fill();
+
+      // Screen
+      const scrX = calcX + 20 * scale;
+      const scrY = calcY + 20 * scale;
+      const scrW = 200 * scale;
+      const scrH = 60 * scale;
+      ctx.beginPath();
+      ctx.roundRect(scrX, scrY, scrW, scrH, 12 * scale);
+      ctx.fillStyle = 'rgba(0,0,0,0.2)';
+      ctx.fill();
+
+      // Screen text
+      ctx.font = `bold ${32 * scale}px "Courier New", monospace`;
+      ctx.fillStyle = '#ffffff';
+      ctx.textAlign = 'right';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('₹ 24K', scrX + scrW - 15 * scale, scrY + scrH / 2);
+
+      // Calculator buttons
+      const btnStartX = calcX + 20 * scale;
+      const btnStartY = scrY + scrH + 15 * scale;
+      const btnW = 58 * scale;
+      const btnH = 42 * scale;
+      const btnGap = 8 * scale;
+      const nums = ['7','8','9','4','5','6','1','2','3'];
+
+      ctx.textAlign = 'center';
+      ctx.font = `bold ${18 * scale}px Arial`;
+
+      for (let i = 0; i < 9; i++) {
+        const col = i % 3;
+        const row = Math.floor(i / 3);
+        const bx = btnStartX + col * (btnW + btnGap);
+        const by = btnStartY + row * (btnH + btnGap);
+
+        ctx.beginPath();
+        ctx.roundRect(bx, by, btnW, btnH, 10 * scale);
+        ctx.fillStyle = 'rgba(255,255,255,0.25)';
+        ctx.fill();
+
+        ctx.fillStyle = '#2c1810';
+        ctx.fillText(nums[i], bx + btnW / 2, by + btnH / 2 + 2 * scale);
+      }
+
+      // Diamond emoji replacement (draw a simple diamond shape)
+      const diaX = calcX + calcW - 15 * scale;
+      const diaY = calcY - 10 * scale;
+      const diaSize = 35 * scale;
+
+      // Diamond shape
+      ctx.save();
+      ctx.translate(diaX, diaY);
+      ctx.rotate(0.26); // slight tilt
+
+      // Top triangle
+      ctx.beginPath();
+      ctx.moveTo(0, -diaSize);
+      ctx.lineTo(diaSize * 0.7, -diaSize * 0.2);
+      ctx.lineTo(-diaSize * 0.7, -diaSize * 0.2);
+      ctx.closePath();
+      const diaGrad1 = ctx.createLinearGradient(0, -diaSize, 0, -diaSize * 0.2);
+      diaGrad1.addColorStop(0, '#a8e4ff');
+      diaGrad1.addColorStop(1, '#7cc8e8');
+      ctx.fillStyle = diaGrad1;
+      ctx.fill();
+
+      // Bottom triangle
+      ctx.beginPath();
+      ctx.moveTo(-diaSize * 0.7, -diaSize * 0.2);
+      ctx.lineTo(diaSize * 0.7, -diaSize * 0.2);
+      ctx.lineTo(0, diaSize * 0.6);
+      ctx.closePath();
+      const diaGrad2 = ctx.createLinearGradient(0, -diaSize * 0.2, 0, diaSize * 0.6);
+      diaGrad2.addColorStop(0, '#7cc8e8');
+      diaGrad2.addColorStop(1, '#5ba8d0');
+      ctx.fillStyle = diaGrad2;
+      ctx.fill();
+
+      // Shine line
+      ctx.beginPath();
+      ctx.moveTo(-diaSize * 0.3, -diaSize * 0.2);
+      ctx.lineTo(0, diaSize * 0.6);
+      ctx.strokeStyle = 'rgba(255,255,255,0.4)';
+      ctx.lineWidth = 2 * scale;
+      ctx.stroke();
+
+      ctx.restore();
+
+      // App name text below calculator
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.font = `bold ${42 * scale}px Georgia, serif`;
+
+      // Gold text with shadow
+      ctx.shadowColor = 'rgba(212,168,67,0.3)';
+      ctx.shadowBlur = 8 * scale;
+      ctx.fillStyle = '#d4a843';
+      ctx.fillText('JewelCalc', s / 2, calcY + calcH + 55 * scale);
+      ctx.shadowBlur = 0;
+
+      // Download links
+      const link = document.createElement('a');
+      link.download = `icon-${s}x${s}.png`;
+      link.href = canvas.toDataURL('image/png');
+      link.textContent = `Download ${s}x${s}`;
+      link.style.cssText = 'display:block;text-align:center;color:#d4a843;font-family:Arial;margin-top:10px;font-size:16px;';
+      canvas.after(link);
+    }
+
+    drawIcon(document.getElementById('icon512'));
+    drawIcon(document.getElementById('icon1024'));
+  </script>
+</body>
+</html>

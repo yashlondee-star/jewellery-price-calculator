@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+  body { margin: 0; display: flex; justify-content: center; align-items: center; height: 100vh; background: #ddd; }
+  .icon {
+    width: 512px; height: 512px;
+    border-radius: 110px;
+    background: linear-gradient(145deg, #fdf6e8, #f5e6c8);
+    display: flex; flex-direction: column;
+    justify-content: center; align-items: center;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.15);
+    position: relative;
+    overflow: hidden;
+  }
+  .icon::before {
+    content: '';
+    position: absolute;
+    top: -50px; right: -50px;
+    width: 200px; height: 200px;
+    background: radial-gradient(circle, rgba(184,134,11,0.15), transparent);
+    border-radius: 50%;
+  }
+  .icon::after {
+    content: '';
+    position: absolute;
+    bottom: -30px; left: -30px;
+    width: 150px; height: 150px;
+    background: radial-gradient(circle, rgba(184,134,11,0.1), transparent);
+    border-radius: 50%;
+  }
+  .diamond {
+    font-size: 120px;
+    margin-bottom: 10px;
+    filter: drop-shadow(0 4px 8px rgba(0,0,0,0.1));
+  }
+  .text {
+    font-family: 'Georgia', serif;
+    font-size: 52px;
+    font-weight: 700;
+    color: #8b6914;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+  .subtext {
+    font-family: 'Arial', sans-serif;
+    font-size: 28px;
+    font-weight: 600;
+    color: #b8860b;
+    letter-spacing: 6px;
+    text-transform: uppercase;
+    margin-top: 4px;
+  }
+  .line {
+    width: 180px; height: 3px;
+    background: linear-gradient(90deg, transparent, #b8860b, transparent);
+    margin: 12px 0;
+  }
+</style>
+</head>
+<body>
+  <div class="icon">
+    <div class="diamond">💎</div>
+    <div class="line"></div>
+    <div class="text">Jewel</div>
+    <div class="subtext">Calc</div>
+  </div>
+</body>
+</html>

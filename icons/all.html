@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { background: #e8e8e8; padding: 20px; font-family: Arial, sans-serif; }
+  h2 { text-align: center; margin-bottom: 20px; color: #333; font-size: 18px; }
+  .grid { display: flex; flex-wrap: wrap; gap: 20px; justify-content: center; }
+  .option { text-align: center; }
+  .option p { margin-top: 8px; font-weight: 700; color: #555; font-size: 14px; }
+
+  /* ─── ICON 1: Light Beige + Diamond ─── */
+  .i1 {
+    width: 180px; height: 180px; border-radius: 40px;
+    background: linear-gradient(145deg, #fdf6e8, #f5e6c8);
+    display: flex; flex-direction: column; justify-content: center; align-items: center;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.12);
+    position: relative; overflow: hidden;
+  }
+  .i1 .diamond { font-size: 48px; margin-bottom: 4px; }
+  .i1 .line { width: 60px; height: 2px; background: linear-gradient(90deg, transparent, #b8860b, transparent); margin: 4px 0; }
+  .i1 .t1 { font-family: Georgia, serif; font-size: 22px; font-weight: 700; color: #8b6914; }
+  .i1 .t2 { font-family: Arial; font-size: 12px; font-weight: 600; color: #b8860b; letter-spacing: 4px; }
+
+  /* ─── ICON 2: Gold gradient + scale ─── */
+  .i2 {
+    width: 180px; height: 180px; border-radius: 40px;
+    background: linear-gradient(145deg, #b8860b, #8b6914);
+    display: flex; flex-direction: column; justify-content: center; align-items: center;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.2);
+    position: relative; overflow: hidden;
+  }
+  .i2::before { content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+    background: linear-gradient(145deg, rgba(255,255,255,0.15) 0%, transparent 50%); }
+  .i2 .ring { width: 70px; height: 70px; border: 4px solid rgba(255,255,255,0.9);
+    border-radius: 50%; display: flex; justify-content: center; align-items: center; position: relative; z-index: 1; }
+  .i2 .ring span { font-size: 32px; }
+  .i2 .badge { position: absolute; top: -8px; right: -5px; font-size: 20px; }
+  .i2 .t1 { font-family: Georgia; font-size: 18px; font-weight: 700; color: #fff; margin-top: 8px; z-index: 1; letter-spacing: 2px; }
+  .i2 .t2 { font-size: 10px; color: rgba(255,255,255,0.7); letter-spacing: 5px; z-index: 1; }
+
+  /* ─── ICON 3: Bordered + emojis ─── */
+  .i3 {
+    width: 180px; height: 180px; border-radius: 40px;
+    background: linear-gradient(160deg, #fffdf5, #f7ecd5);
+    display: flex; flex-direction: column; justify-content: center; align-items: center;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.12);
+    border: 2px solid #d4a843; position: relative; overflow: hidden;
+  }
+  .i3 .bar { position: absolute; left: 0; right: 0; height: 4px;
+    background: linear-gradient(90deg, #d4a843, #f0d078, #d4a843); }
+  .i3 .bar-t { top: 0; }
+  .i3 .bar-b { bottom: 0; }
+  .i3 .emojis { font-size: 28px; display: flex; gap: 4px; margin-bottom: 6px; }
+  .i3 .t1 { font-family: Georgia; font-size: 28px; font-weight: 800; color: #8b6914; line-height: 1; }
+  .i3 .t2 { font-family: Georgia; font-size: 16px; font-weight: 600; color: #b8860b; letter-spacing: 6px; }
+  .i3 .t3 { font-size: 9px; color: #a89880; letter-spacing: 2px; margin-top: 4px; }
+
+  /* ─── ICON 4: Dark + Calculator ─── */
+  .i4 {
+    width: 180px; height: 180px; border-radius: 40px;
+    background: linear-gradient(145deg, #2c1810, #1a0e08);
+    display: flex; flex-direction: column; justify-content: center; align-items: center;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.3);
+    position: relative; overflow: hidden;
+  }
+  .i4 .calc { width: 90px; height: 100px; background: linear-gradient(145deg, #d4a843, #b8922e);
+    border-radius: 14px; display: flex; flex-direction: column; align-items: center; padding: 8px; position: relative; }
+  .i4 .screen { width: 74px; height: 22px; background: rgba(0,0,0,0.2); border-radius: 6px;
+    display: flex; justify-content: flex-end; align-items: center; padding: 0 6px; margin-bottom: 6px; }
+  .i4 .screen span { font-family: 'Courier New'; font-size: 13px; font-weight: 700; color: #fff; }
+  .i4 .btns { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3px; width: 74px; }
+  .i4 .b { width: 22px; height: 16px; background: rgba(255,255,255,0.25); border-radius: 4px;
+    display: flex; justify-content: center; align-items: center; font-size: 8px; font-weight: 700; color: #2c1810; }
+  .i4 .gem { position: absolute; top: -8px; right: -4px; font-size: 22px; transform: rotate(15deg); }
+  .i4 .t1 { font-family: Georgia; font-size: 16px; font-weight: 700; color: #d4a843; margin-top: 8px; letter-spacing: 1px; }
+
+  /* ─── ICON 5: Minimal ₹ ─── */
+  .i5 {
+    width: 180px; height: 180px; border-radius: 40px;
+    background: linear-gradient(145deg, #faf6f0, #f0e4d0);
+    display: flex; flex-direction: column; justify-content: center; align-items: center;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.1);
+    position: relative; overflow: hidden;
+  }
+  .i5 .corner-tl { position: absolute; top: 12px; left: 12px; width: 40px; height: 40px;
+    border-left: 2px solid #d4a843; border-top: 2px solid #d4a843; border-radius: 6px 0 0 0; }
+  .i5 .corner-br { position: absolute; bottom: 12px; right: 12px; width: 40px; height: 40px;
+    border-right: 2px solid #d4a843; border-bottom: 2px solid #d4a843; border-radius: 0 0 6px 0; }
+  .i5 .rupee { font-family: Georgia; font-size: 64px; font-weight: 800;
+    background: linear-gradient(145deg, #b8860b, #d4a843); -webkit-background-clip: text; -webkit-text-fill-color: transparent; line-height: 1; }
+  .i5 .line { width: 60px; height: 2px; background: linear-gradient(90deg, transparent, #d4a843, transparent); margin: 4px 0; }
+  .i5 .t1 { font-family: Georgia; font-size: 18px; font-weight: 700; color: #6b5744; letter-spacing: 3px; }
+  .i5 .t2 { font-size: 9px; color: #a89880; letter-spacing: 3px; margin-top: 2px; }
+</style>
+</head>
+<body>
+  <h2>App Icon Options</h2>
+  <div class="grid">
+
+    <div class="option">
+      <div class="i1">
+        <div class="diamond">💎</div>
+        <div class="line"></div>
+        <div class="t1">Jewel</div>
+        <div class="t2">CALC</div>
+      </div>
+      <p>Option 1</p>
+    </div>
+
+    <div class="option">
+      <div class="i2">
+        <div class="ring">
+          <span>⚖️</span>
+          <span class="badge">💎</span>
+        </div>
+        <div class="t1">JewelCalc</div>
+        <div class="t2">CALCULATOR</div>
+      </div>
+      <p>Option 2</p>
+    </div>
+
+    <div class="option">
+      <div class="i3">
+        <div class="bar bar-t"></div>
+        <div class="emojis"><span>🥇</span><span>💍</span><span>💎</span></div>
+        <div class="t1">Gold</div>
+        <div class="t2">CALC</div>
+        <div class="t3">JEWELLERY PRICE</div>
+        <div class="bar bar-b"></div>
+      </div>
+      <p>Option 3</p>
+    </div>
+
+    <div class="option">
+      <div class="i4">
+        <div class="calc">
+          <div class="gem">💎</div>
+          <div class="screen"><span>₹ 24K</span></div>
+          <div class="btns">
+            <div class="b">7</div><div class="b">8</div><div class="b">9</div>
+            <div class="b">4</div><div class="b">5</div><div class="b">6</div>
+            <div class="b">1</div><div class="b">2</div><div class="b">3</div>
+          </div>
+        </div>
+        <div class="t1">JewelCalc</div>
+      </div>
+      <p>Option 4</p>
+    </div>
+
+    <div class="option">
+      <div class="i5">
+        <div class="corner-tl"></div>
+        <div class="corner-br"></div>
+        <div class="rupee">₹</div>
+        <div class="line"></div>
+        <div class="t1">JEWEL</div>
+        <div class="t2">CALCULATOR</div>
+      </div>
+      <p>Option 5</p>
+    </div>
+
+  </div>
+</body>
+</html>
